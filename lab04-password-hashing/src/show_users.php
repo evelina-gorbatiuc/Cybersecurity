@@ -1,7 +1,5 @@
 <?php
-/**
- * Демонстрация содержимого таблицы user (только для лаборатории)
- */
+
 require 'db.php';
 $users = $pdo->query('SELECT id, login, password FROM `user` ORDER BY id')->fetchAll();
 ?>
