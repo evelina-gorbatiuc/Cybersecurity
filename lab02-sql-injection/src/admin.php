@@ -1,7 +1,4 @@
 <?php
-/**
- * Закрытая панель администратора
- */
 session_start();
 if (empty($_SESSION['admin'])) {
     header('Location: login.php');
