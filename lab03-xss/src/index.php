@@ -1,7 +1,5 @@
 <?php
-/**
- * Гостевая книга — защита от XSS
- */
+
 require 'db.php';
 
 $message = '';
@@ -11,8 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user    = trim($_POST['user'] ?? '');
     $email   = trim($_POST['e_mail'] ?? '');
     $text    = trim($_POST['text_message'] ?? '');
-
-    // Server-side фильтр HTML-тегов
     if (preg_match('/<[^>]*>/', $user) || preg_match('/<[^>]*>/', $email) || preg_match('/<[^>]*>/', $text)) {
         $error = 'HTML-теги запрещены.';
     } elseif ($user === '' || $text === '' || $email === '') {
@@ -21,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt = $pdo->prepare('INSERT INTO guest (user, text_message, e_mail) VALUES (?, ?, ?)');
         $stmt->execute([$user, $text, $email]);
         $message = 'Сообщение добавлено.';
-        // PRG — чтобы не дублировать при обновлении
         header('Location: index.php?ok=1');
         exit;
     }
