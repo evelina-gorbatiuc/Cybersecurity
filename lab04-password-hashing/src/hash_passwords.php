@@ -1,7 +1,5 @@
 <?php
-/**
- * Одноразовый скрипт: заменяет plain-text пароли на bcrypt-хеши
- */
+
 require 'db.php';
 
 $result = $pdo->query('SELECT id, password FROM `user`');
