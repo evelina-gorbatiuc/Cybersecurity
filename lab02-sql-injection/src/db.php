@@ -1,11 +1,9 @@
 <?php
-/**
- * Подключение к базе данных lab2
- */
+
 $host = 'localhost';
 $db   = 'lab2';
 $user = 'root';
-$pass = '';          // XAMPP по умолчанию
+$pass = '';        
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
