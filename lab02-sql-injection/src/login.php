@@ -1,8 +1,5 @@
 <?php
-/**
- * Лабораторная 2 — защищённая форма входа
- * Защита: client-side + server-side фильтр + prepared statements + password_verify
- */
+
 session_start();
 require 'db.php';
 
@@ -17,12 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (preg_match($dangerous, $login) || preg_match($dangerous, $password)) {
         $error = 'Обнаружены запрещённые символы или ключевые слова.';
     } else {
-        // 2. Prepared statement — данные передаются отдельно от SQL
         $stmt = $pdo->prepare('SELECT * FROM `user` WHERE login = ?');
         $stmt->execute([$login]);
         $user = $stmt->fetch();
 
-        // 3. Проверка пароля через password_verify (bcrypt)
         if ($user && password_verify($password, $user['password'])) {
             session_regenerate_id(true);
             $_SESSION['admin'] = true;
@@ -43,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Вход — Lab 2</title>
     <link rel="stylesheet" href="assets/style.css">
     <script>
-    // Client-side защита
     function validateForm() {
         const login = document.getElementById('login').value;
         const pass  = document.getElementById('password').value;
